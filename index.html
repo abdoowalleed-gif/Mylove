@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 OurGate – بوابتنا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fce9f0 0%, #f8dbe8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 245, 248, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(180, 80, 120, 0.25);
+            padding: 30px;
+            border: 1px solid rgba(255, 220, 235, 0.5);
+        }
+
+        /* Login */
+        #loginScreen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        #loginScreen h1 {
+            font-size: 3rem;
+            color: #8f3e5a;
+            margin-bottom: 10px;
+        }
+
+        #loginScreen h1 i {
+            color: #e85a8a;
+        }
+
+        #loginScreen p {
+            color: #a85a78;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .login-box {
+            background: rgba(255, 235, 240, 0.6);
+            padding: 30px;
+            border-radius: 30px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            text-align: center;
+            background: white;
+            outline: 2px solid #e882a8;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 30px;
+            background: #e86a92;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-box button:hover {
+            background: #d4527a;
+            transform: scale(1.02);
+        }
+
+        .login-error {
+            color: #b33b5a;
+            background: #ffe0ea;
+            padding: 10px;
+            border-radius: 30px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        /* Dashboard */
+        #dashboard {
+            display: none;
+        }
+
+        #dashboard.show {
+            display: block;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .header h2 {
+            color: #6e3b50;
+            font-size: 2rem;
+        }
+
+        .header h2 i {
+            color: #e85a8a;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 2px solid #d68aa8;
+            color: #6e3b50;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #d68aa8;
+            color: white;
+        }
+
+        .welcome-card {
+            background: rgba(255, 215, 230, 0.4);
+            padding: 20px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            border: 1px solid #ffdae8;
+        }
+
+        .welcome-card p {
+            font-size: 1.3rem;
+            color: #572f40;
+        }
+
+        .welcome-card small {
+            color: #9f5f78;
+        }
+
+        .counter-box {
+            background: rgba(255, 220, 235, 0.5);
+            padding: 15px 20px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            border: 1px solid #fec8dd;
+        }
+
+        .counter-box i {
+            font-size: 2rem;
+            color: #d45a7a;
+        }
+
+        .counter-box span {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #3f1f2c;
+            background: white;
+            padding: 5px 20px;
+            border-radius: 30px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            border-bottom: 2px solid #fad0df;
+            padding-bottom: 15px;
+        }
+
+        .tab-btn {
+            background: rgba(255, 240, 245, 0.3);
+            border: 1px solid transparent;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #6f4058;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #e86a92;
+            color: white;
+            box-shadow: 0 4px 16px #d45a7a90;
+        }
+
+        .tab-btn i {
+            margin-left: 8px;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px 0;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Items */
+        .item-card {
+            background: rgba(255, 235, 242, 0.5);
+            padding: 15px 20px;
+            border-radius: 30px;
+            margin-bottom: 12px;
+            border: 1px solid #fccadc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .item-card .content {
+            flex: 1;
+        }
+
+        .item-card .content strong {
+            color: #572f40;
+        }
+
+        .item-card .content .text-muted {
+            color: #7f4f64;
+            font-size: 0.9rem;
+        }
+
+        .item-card .actions button {
+            background: #f0d0de;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: #572f40;
+        }
+
+        .item-card .actions button:hover {
+            background: #e2b6c9;
+        }
+
+        .media-preview {
+            margin-top: 10px;
+        }
+
+        .media-preview img,
+        .media-preview video {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 20px;
+            border: 2px solid #ffd9e8;
+        }
+
+        .add-btn {
+            background: #e86a92;
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 10px 0 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #c74f72;
+            transform: scale(1.02);
+        }
+
+        .form-group {
+            display: none;
+            background: rgba(255, 245, 248, 0.5);
+            padding: 20px;
+            border-radius: 30px;
+            margin: 10px 0 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .form-group.show {
+            display: flex;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            flex: 1 1 200px;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 30px;
+            background: white;
+            outline: 2px solid #e882a8;
+            font-size: 0.95rem;
+        }
+
+        .form-group textarea {
+            flex-basis: 100%;
+            min-height: 60px;
+        }
+
+        .form-group button {
+            background: #b85a7a;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .form-group button:hover {
+            background: #9e4565;
+        }
+
+        .text-muted {
+            color: #7f4f64;
+        }
+
+        .flex {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mt-8 {
+            margin-top: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .app-container {
+                padding: 15px;
+            }
+            #loginScreen h1 {
+                font-size: 2.2rem;
+            }
+            .header h2 {
+                font-size: 1.5rem;
+            }
+            .counter-box span {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- شاشة الدخول -->
+        <div id="loginScreen">
+            <h1><i class="fas fa-heart"></i> OurGate <i class="fas fa-heart"></i></h1>
+            <p>بوابة خاصة بكِ أنتِ فقط</p>
+            <div class="login-box">
+                <input type="password" id="passwordInput" placeholder="أدخل كلمة السر">
+                <button id="loginBtn"><i class="fas fa-unlock-alt"></i> افتح البوابة</button>
+                <div id="loginError" class="login-error">❌ كلمة السر غير صحيحة</div>
+            </div>
+        </div>
+
+        <!-- لوحة التحكم -->
+        <div id="dashboard">
+            <div class="header">
+                <h2><i class="fas fa-archway"></i> OurGate</h2>
+                <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> خروج</button>
+            </div>
+
+            <div class="welcome-card">
+                <p>🌹 مرحباً حياتي، أنتِ أجمل شيء في يومي 🌹</p>
+                <small>كل يوم معكِ هو ذكرى جديدة</small>
+            </div>
+
+            <div class="counter-box">
+                <i class="fas fa-clock"></i>
+                <span id="dayCounter">0</span> يوم من الحب
+                <small>منذ 22/06/2026</small>
+            </div>
+
+            <!-- التبويبات -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="memories"><i class="fas fa-images"></i> ذكريات</button>
+                <button class="tab-btn" data-tab="occasions"><i class="fas fa-calendar-alt"></i> مناسبات</button>
+                <button class="tab-btn" data-tab="messages"><i class="fas fa-envelope"></i> رسائل</button>
+                <button class="tab-btn" data-tab="songs"><i class="fas fa-music"></i> أغاني</button>
+                <button class="tab-btn" data-tab="surprises"><i class="fas fa-gift"></i> مفاجآت</button>
+                <button class="tab-btn" data-tab="admin"><i class="fas fa-sliders-h"></i> تحكم</button>
+            </div>
+
+            <!-- الذكريات -->
+            <div id="tab-memories" class="tab-content active">
+                <button class="add-btn" id="showAddMemory"><i class="fas fa-plus-circle"></i> إضافة ذكرى جديدة</button>
+                <div id="addMemoryForm" class="form-group">
+                    <input type="text" id="memTitle" placeholder="عنوان الذكرى">
+                    <input type="date" id="memDate">
+                    <textarea id="memDesc" placeholder="وصف الذكرى..."></textarea>
+                    <input type="text" id="memMedia" placeholder="رابط صورة أو فيديو (اختياري)">
+                    <button id="saveMemoryBtn"><i class="fas fa-save"></i> حفظ</button>
+                </div>
+                <div id="memoriesList"></div>
+            </div>
+
+            <!-- المناسبات -->
+            <div id="tab-occasions" class="tab-content">
+                <div class="flex">
+                    <span class="text-muted"><i class="fas fa-birthday-cake"></i> عيد ميلاد: 21/02</span>
+                </div>
+                <button class="add-btn" id="showAddOccasion"><i class="fas fa-plus"></i> إضافة مناسبة</button>
+                <div id="addOccasionForm" class="form-group">
+                    <input type="text" id="occTitle" placeholder="اسم المناسبة">
+                    <input type="date" id="occDate">
+                    <button id="saveOccasionBtn"><i class="fas fa-save"></i> حفظ</button>
+                </div>
+                <div id="occasionsList"></div>
+            </div>
+
+            <!-- الرسائل -->
+            <div id="tab-messages" class="tab-content">
+                <button class="add-btn" id="showAddMessage"><i class="fas fa-plus"></i> رسالة جديدة</button>
+                <div id="addMessageForm" class="form-group">
+                    <input type="text" id="msgTitle" placeholder="عنوان الرسالة">
+                    <textarea id="msgBody" placeholder="نص الرسالة..."></textarea>
+                    <input type="date" id="msgSchedule" placeholder="تاريخ الجدولة">
+                    <button id="saveMessageBtn"><i class="fas fa-save"></i> حفظ</button>
+                </div>
+                <div id="messagesList"></div>
+            </div>
+
+            <!-- الأغاني -->
+            <div id="tab-songs" class="tab-content">
+                <button class="add-btn" id="showAddSong"><i class="fas fa-plus"></i> إضافة أغنية</button>
+                <div id="addSongForm" class="form-group">
+                    <input type="text" id="songTitle" placeholder="اسم الأغنية">
+                    <input type="url" id="songUrl" placeholder="رابط الأغنية">
+                    <button id="saveSongBtn"><i class="fas fa-save"></i> حفظ</button>
+                </div>
+                <div id="songsList"></div>
+            </div>
+
+            <!-- المفاجآت -->
+            <div id="tab-surprises" class="tab-content">
+                <button class="add-btn" id="showAddSurprise"><i class="fas fa-plus"></i> إضافة مفاجأة</button>
+                <div id="addSurpriseForm" class="form-group">
+                    <input type="text" id="surpriseTitle" placeholder="عنوان المفاجأة">
+                    <input type="date" id="surpriseDate">
+                    <input type="text" id="surpriseMedia" placeholder="رابط صورة أو فيديو">
+                    <button id="saveSurpriseBtn"><i class="fas fa-save"></i> حفظ</button>
+                </div>
+                <div id="surprisesList"></div>
+            </div>
+
+            <!-- التحكم -->
+            <div id="tab-admin" class="tab-content">
+                <p class="text-muted">📊 لوحة التحكم - يمكنك إدارة كل المحتوى من الأقسام أعلاه</p>
+                <p class="text-muted">💾 البيانات محفوظة في متصفحك (LocalStorage)</p>
+                <button id="clearAllData" style="background:#d45a7a;border:none;padding:12px 25px;border-radius:30px;color:white;cursor:pointer;margin-top:15px;">
+                    <i class="fas fa-trash-alt"></i> حذف كل البيانات
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ====== كل الكود جاهز ويعمل ======
+        console.log('🚀 OurGate is loading...');
+
+        // البيانات
+        let appData = {
+            memories: [],
+            occasions: [],
+            messages: [],
+            songs: [],
+            surprises: []
+        };
+
+        // تحميل البيانات من LocalStorage
+        function loadData() {
+            const saved = localStorage.getItem('OurGateData');
+            if (saved) {
+                try {
+                    appData = JSON.parse(saved);
+                    console.log('✅ تم تحميل البيانات:', appData);
+                } catch (e) {
+                    console.error('❌ خطأ في تحميل البيانات:', e);
+                }
+            }
+        }
+
+        // حفظ البيانات
+        function saveData() {
+            localStorage.setItem('OurGateData', JSON.stringify(appData));
+            console.log('💾 تم حفظ البيانات');
+        }
+
+        loadData();
+
+        // ====== عناصر DOM ======
+        const loginScreen = document.getElementById('loginScreen');
+        const dashboard = document.getElementById('dashboard');
+        const passwordInput = document.getElementById('passwordInput');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginError = document.getElementById('loginError');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const dayCounter = document.getElementById('dayCounter');
+
+        // ====== تسجيل الدخول ======
+        function doLogin() {
+            const pwd = passwordInput.value.trim();
+            console.log('🔑 محاولة الدخول بكلمة:', pwd);
+
+            if (pwd === 'دلوعتي') {
+                loginScreen.style.display = 'none';
+                dashboard.classList.add('show');
+                loginError.classList.remove('show');
+                renderAll();
+                updateCounter();
+                console.log('✅ تم الدخول بنجاح');
+            } else {
+                loginError.classList.add('show');
+                console.log('❌ كلمة سر خاطئة');
+            }
+        }
+
+        loginBtn.addEventListener('click', doLogin);
+        passwordInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') doLogin();
+        });
+
+        logoutBtn.addEventListener('click', function() {
+            dashboard.classList.remove('show');
+            loginScreen.style.display = 'block';
+            passwordInput.value = '';
+            loginError.classList.remove('show');
+            console.log('👋 تم الخروج');
+        });
+
+        // ====== عداد الأيام ======
+        function updateCounter() {
+            const start = new Date(2026, 5, 22);
+            const now = new Date();
+            const diff = Math.max(0, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+            dayCounter.textContent = diff;
+        }
+        setInterval(updateCounter, 60000);
+
+        // ====== التبويبات ======
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                // إزالة active من كل الأزرار
+                tabBtns.forEach(function(b) { b.classList.remove('active'); });
+                this.classList.add('active');
+
+                // إخفاء كل المحتويات
+                tabContents.forEach(function(c) { c.classList.remove('active'); });
+
+                // إظهار المحتوى المطلوب
+                const target = this.dataset.tab;
+                const targetEl = document.getElementById('tab-' + target);
+                if (targetEl) targetEl.classList.add('active');
+
+                renderAll();
+            });
+        });
+
+        // ====== دوال العرض ======
+        function renderMemories() {
+            const container = document.getElementById('memoriesList');
+            if (!container) return;
+
+            if (appData.memories.length === 0) {
+                container.innerHTML = '<p class="text-muted">✨ لا توجد ذكريات بعد</p>';
+                return;
+            }
+
+            let html = '';
+            appData.memories.forEach(function(m, idx) {
+                let mediaHtml = '';
+                if (m.media) {
+                    if (m.media.match(/\.(mp4|webm|ogg|mov)/i)) {
+                        mediaHtml = `<div class="media-preview"><video controls src="${m.media}"></video></div>`;
+                    } else {
+                        mediaHtml = `<div class="media-preview"><img src="${m.media}" alt="media" loading="lazy"></div>`;
+                    }
+                }
+
+                html += `
+                    <div class="item-card">
+                        <div class="content">
+                            <strong>${m.title || 'بدون عنوان'}</strong>
+                            <span class="text-muted">${m.date || ''}</span>
+                            <p>${m.desc || ''}</p>
+                            ${mediaHtml}
+                        </div>
+                        <div class="actions">
+                            <button onclick="deleteItem('memories', ${idx})"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderOccasions() {
+            const container = document.getElementById('occasionsList');
+            if (!container) return;
+
+            const birthday = { title: '🎂 عيد ميلاد', date: '2026-02-21' };
+            const all = [birthday, ...appData.occasions];
+
+            let html = '';
+            all.forEach(function(o, idx) {
+                const isBirthday = idx === 0;
+                html += `
+                    <div class="item-card">
+                        <div class="content">
+                            <i class="fas fa-star" style="color:#d45a7a;"></i>
+                            <strong>${o.title}</strong>
+                            <span class="text-muted">${o.date || ''}</span>
+                        </div>
+                        ${!isBirthday ? `
+                        <div class="actions">
+                            <button onclick="deleteItem('occasions', ${idx-1})"><i class="fas fa-trash-alt"></i></button>
+                        </div>` : ''}
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderMessages() {
+            const container = document.getElementById('messagesList');
+            if (!container) return;
+
+            if (appData.messages.length === 0) {
+                container.innerHTML = '<p class="text-muted">💌 لا توجد رسائل بعد</p>';
+                return;
+            }
+
+            let html = '';
+            appData.messages.forEach(function(m, idx) {
+                html += `
+                    <div class="item-card">
+                        <div class="content">
+                            <strong>${m.title || 'رسالة'}</strong>
+                            ${m.schedule ? `📅 ${m.schedule}` : ''}
+                            <p>${m.body || ''}</p>
+                        </div>
+                        <div class="actions">
+                            <button onclick="deleteItem('messages', ${idx})"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderSongs() {
+            const container = document.getElementById('songsList');
+            if (!container) return;
+
+            if (appData.songs.length === 0) {
+                container.innerHTML = '<p class="text-muted">🎵 لا توجد أغاني بعد</p>';
+                return;
+            }
+
+            let html = '';
+            appData.songs.forEach(function(s, idx) {
+                html += `
+                    <div class="item-card">
+                        <div class="content">
+                            <i class="fas fa-music" style="color:#d45a7a;"></i>
+                            <strong>${s.title || 'أغنية'}</strong>
+                            <a href="${s.url || '#'}" target="_blank">▶ استمع</a>
+                        </div>
+                        <div class="actions">
+                            <button onclick="deleteItem('songs', ${idx})"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderSurprises() {
+            const container = document.getElementById('surprisesList');
+            if (!container) return;
+
+            if (appData.surprises.length === 0) {
+                container.innerHTML = '<p class="text-muted">🎁 لا توجد مفاجآت بعد</p>';
+                return;
+            }
+
+            let html = '';
+            appData.surprises.forEach(function(s, idx) {
+                let mediaHtml = '';
+                if (s.media) {
+                    mediaHtml = `<div class="media-preview"><img src="${s.media}" style="max-width:100px;border-radius:15px;"></div>`;
+                }
+                html += `
+                    <div class="item-card">
+                        <div class="content">
+                            <strong>${s.title || 'مفاجأة'}</strong>
+                            📅 ${s.date || ''}
+                            ${mediaHtml}
+                        </div>
+                        <div class="actions">
+                            <button onclick="deleteItem('surprises', ${idx})"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // ====== دالة الحذف العامة ======
+        window.deleteItem = function(collection, index) {
+            if (index < 0 || index >= appData[collection].length) return;
+            if (confirm('هل أنت متأكد من الحذف؟')) {
+                appData[collection].splice(index, 1);
+                saveData();
+                renderAll();
+            }
+        };
+
+        function renderAll() {
+            renderMemories();
+            renderOccasions();
+            renderMessages();
+            renderSongs();
+            renderSurprises();
+        }
+
+        // ====== إظهار/إخفاء الفورم ======
+        function toggleForm(formId) {
+            const form = document.getElementById(formId);
+            if (form) {
+                form.classList.toggle('show');
+            }
+        }
+
+        // ====== إضافة الذكريات ======
+        document.getElementById('showAddMemory').addEventListener('click', function() {
+            toggleForm('addMemoryForm');
+        });
+
+        document.getElementById('saveMemoryBtn').addEventListener('click', function() {
+            const title = document.getElementById('memTitle').value.trim();
+            const date = document.getElementById('memDate').value;
+            const desc = document.getElementById('memDesc').value.trim();
+            const media = document.getElementById('memMedia').value.trim();
+
+            if (!title && !desc) {
+                alert('الرجاء إدخال عنوان أو وصف');
+                return;
+            }
+
+            appData.memories.push({ title, date, desc, media });
+            saveData();
+            renderAll();
+
+            document.getElementById('memTitle').value = '';
+            document.getElementById('memDate').value = '';
+            document.getElementById('memDesc').value = '';
+            document.getElementById('memMedia').value = '';
+            document.getElementById('addMemoryForm').classList.remove('show');
+        });
+
+        // ====== إضافة المناسبات ======
+        document.getElementById('showAddOccasion').addEventListener('click', function() {
+            toggleForm('addOccasionForm');
+        });
+
+        document.getElementById('saveOccasionBtn').addEventListener('click', function() {
+            const title = document.getElementById('occTitle').value.trim();
+            const date = document.getElementById('occDate').value;
+
+            if (!title) {
+                alert('أدخل اسم المناسبة');
+                return;
+            }
+
+            appData.occasions.push({ title, date });
+            saveData();
+            renderAll();
+
+            document.getElementById('occTitle').value = '';
+            document.getElementById('occDate').value = '';
+            document.getElementById('addOccasionForm').classList.remove('show');
+        });
+
+        // ====== إضافة الرسائل ======
+        document.getElementById('showAddMessage').addEventListener('click', function() {
+            toggleForm('addMessageForm');
+        });
+
+        document.getElementById('saveMessageBtn').addEventListener('click', function() {
+            const title = document.getElementById('msgTitle').value.trim();
+            const body = document.getElementById('msgBody').value.trim();
+            const schedule = document.getElementById('msgSchedule').value;
+
+            if (!body) {
+                alert('اكتب نص الرسالة');
+                return;
+            }
+
+            appData.messages.push({ title, body, schedule });
+            saveData();
+            renderAll();
+
+            document.getElementById('msgTitle').value = '';
+            document.getElementById('msgBody').value = '';
+            document.getElementById('msgSchedule').value = '';
+            document.getElementById('addMessageForm').classList.remove('show');
+        });
+
+        // ====== إضافة الأغاني ======
+        document.getElementById('showAddSong').addEventListener('click', function() {
+            toggleForm('addSongForm');
+        });
+
+        document.getElementById('saveSongBtn').addEventListener('click', function() {
+            const title = document.getElementById('songTitle').value.trim();
+            const url = document.getElementById('songUrl').value.trim();
+
+            if (!url) {
+                alert('أدخل رابط الأغنية');
+                return;
+            }
+
+            appData.songs.push({ title, url });
+            saveData();
+            renderAll();
+
+            document.getElementById('songTitle').value = '';
+            document.getElementById('songUrl').value = '';
+            document.getElementById('addSongForm').classList.remove('show');
+        });
+
+        // ====== إضافة المفاجآت ======
+        document.getElementById('showAddSurprise').addEventListener('click', function() {
+            toggleForm('addSurpriseForm');
+        });
+
+        document.getElementById('saveSurpriseBtn').addEventListener('click', function() {
+            const title = document.getElementById('surpriseTitle').value.trim();
+            const date = document.getElementById('surpriseDate').value;
+            const media = document.getElementById('surpriseMedia').value.trim();
+
+            if (!title) {
+                alert('أدخل عنوان المفاجأة');
+                return;
+            }
+
+            appData.surprises.push({ title, date, media });
+            saveData();
+            renderAll();
+
+            document.getElementById('surpriseTitle').value = '';
+            document.getElementById('surpriseDate').value = '';
+            document.getElementById('surpriseMedia').value = '';
+            document.getElementById('addSurpriseForm').classList.remove('show');
+        });
+
+        // ====== حذف كل البيانات ======
+        document.getElementById('clearAllData').addEventListener('click', function() {
+            if (confirm('سيتم حذف كل البيانات نهائياً. متأكد؟')) {
+                appData = { memories: [], occasions: [], messages: [], songs: [], surprises: [] };
+                saveData();
+                renderAll();
+                alert('✅ تم حذف كل البيانات');
+            }
+        });
+
+        // ====== التهيئة ======
+        renderAll();
+        updateCounter();
+        console.log('✅ OurGate جاهز للاستخدام!');
+        console.log('🔑 كلمة السر: دلوعتي');
+    </script>
+
+</body>
+</html>
